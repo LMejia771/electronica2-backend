@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AntMediaWebhookController;
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+
+Route::post('/webhook/antmedia/vod-ready', [AntMediaWebhookController::class, 'vodReady'])
+     ->withoutMiddleware(['web']); // QUITA CSRF
+
+Route::get('/', function () {
+    return ['Laravel' => app()->version()];
+});
+Route::get('/sanctum/csrf-cookie', function () {
+    // Esto simplemente devuelve una respuesta 204 con las cookies de Sanctum
+    return response()->noContent(); 
+});
+
+require __DIR__.'/auth.php';
